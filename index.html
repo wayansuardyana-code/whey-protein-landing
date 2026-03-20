@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerWhey - Premium Whey Protein Isolate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0a0a0a',
+                        darker: '#050505',
+                        accent: '#ff6b35',
+                        accentDark: '#e55a2b',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        oswald: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0a0a0a; color: #ffffff; font-family: 'Inter', sans-serif; }
+        .font-oswald { font-family: 'Oswald', sans-serif; }
+        .animate-fade-up { animation: fadeUp 0.8s ease-out forwards; opacity: 0; transform: translateY(30px); }
+        .animate-fade-up:nth-child(1) { animation-delay: 0.1s; }
+        .animate-fade-up:nth-child(2) { animation-delay: 0.2s; }
+        .animate-fade-up:nth-child(3) { animation-delay: 0.3s; }
+        .animate-fade-up:nth-child(4) { animation-delay: 0.4s; }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+        .gradient-text { background: linear-gradient(135deg, #ff6b35, #ff9a6c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(255,107,53,0.15); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+        .faq-item.active .faq-answer { max-height: 200px; }
+        .faq-item.active .faq-arrow { transform: rotate(180deg); }
+        .faq-arrow { transition: transform 0.3s ease; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark/90 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">💪</span>
+                    <span class="font-oswald text-xl font-bold tracking-wide">POWERWHEY</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#benefits" class="text-sm text-gray-300 hover:text-accent transition">Benefits</a>
+                    <a href="#product" class="text-sm text-gray-300 hover:text-accent transition">Product</a>
+                    <a href="#how-to" class="text-sm text-gray-300 hover:text-accent transition">How to Use</a>
+                    <a href="#testimonials" class="text-sm text-gray-300 hover:text-accent transition">Reviews</a>
+                    <a href="#faq" class="text-sm text-gray-300 hover:text-accent transition">FAQ</a>
+                    <a href="#order" class="bg-accent hover:bg-accentDark text-white font-semibold px-5 py-2 rounded-full text-sm transition">Order Now</a>
+                </div>
+                <button id="menuBtn" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-darker border-t border-white/5">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#benefits" class="block text-gray-300 py-2">Benefits</a>
+                <a href="#product" class="block text-gray-300 py-2">Product</a>
+                <a href="#how-to" class="block text-gray-300 py-2">How to Use</a>
+                <a href="#testimonials" class="block text-gray-300 py-2">Reviews</a>
+                <a href="#faq" class="block text-gray-300 py-2">FAQ</a>
+                <a href="#order" class="block bg-accent text-white text-center py-3 rounded-lg font-semibold mt-4">Order Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-transparent"></div>
+        <div class="absolute top-20 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5">
+                    <span class="text-accent text-xs font-semibold uppercase tracking-wider">New Formula 2024</span>
+                </div>
+                <h1 class="font-oswald text-5xl md:text-7xl font-bold leading-tight">
+                    Kuatkan Tubuhmu,<br><span class="gradient-text">Raih Perfectionmu</span>
+                </h1>
+                <p class="text-gray-400 text-lg max-w-md">Premium Whey Protein Isolate dengan 30g protein per serving, fast-absorbing, dan rasa yang gak akan bikin bosen.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#order" class="bg-accent hover:bg-accentDark text-white font-bold px-8 py-4 rounded-full text-center transition shadow-lg shadow-accent/25">Pesan Sekarang — Rp 450.000</a>
+                    <a href="#product" class="border border-white/20 hover:border-white/40 text-white font-semibold px-8 py-4 rounded-full text-center transition">Lihat Detail</a>
+                </div>
+                <div class="flex items-center gap-6 pt-4">
+                    <div class="flex -space-x-3">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=64&h=64&fit=crop&crop=face" class="w-10 h-10 rounded-full border-2 border-dark object-cover" alt="Customer">
+                        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=64&h=64&fit=crop&crop=face" class="w-10 h-10 rounded-full border-2 border-dark object-cover" alt="Customer">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=64&h=64&fit=crop&crop=face" class="w-10 h-10 rounded-full border-2 border-dark object-cover" alt="Customer">
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold">2,500+ Pelanggan Puas</div>
+                        <div class="flex items-center gap-1 text-yellow-400 text-xs">★★★★★ <span class="text-gray-400">4.9/5 rating</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent z-10 pointer-events-none"></div>
+                <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=800&h=800&fit=crop" alt="PowerWhey Protein" class="w-full rounded-3xl shadow-2xl">
+                <div class="absolute top-4 right-4 bg-accent text-white font-bold px-4 py-2 rounded-full text-sm shadow-lg">30g PROTEIN</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section id="benefits" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-oswald text-4xl md:text-5xl font-bold mb-4">Kenapa <span class="gradient-text">PowerWhey</span>?</h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Formulasi premium yang dirancang untuk atleta dan fitness enthusiast Indonesia.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-hover bg-white/5 border border-white/10 rounded-2xl p-8 text-center animate-fade-up">
+                    <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">💪</span>
+                    </div>
+                    <h3 class="font-oswald text-xl font-bold mb-2">30g Protein</h3>
+                    <p class="text-gray-400 text-sm">Per serving. Cukup untuk maximize muscle recovery setelah training berat.</p>
+                </div>
+                <div class="card-hover bg-white/5 border border-white/10 rounded-2xl p-8 text-center animate-fade-up">
+                    <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">⚡</span>
+                    </div>
+                    <h3 class="font-oswald text-xl font-bold mb-2">Fast Absorbing</h3>
+                    <p class="text-gray-400 text-sm">Hydrolyzed isolate — diserap dalam waktu kurang dari 30 menit.</p>
+                </div>
+                <div class="card-hover bg-white/5 border border-white/10 rounded-2xl p-8 text-center animate-fade-up">
+                    <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">🥗</span>
+                    </div>
+                    <h3 class="font-oswald text-xl font-bold mb-2">Hanya 2g Karbo</h3>
+                    <p class="text-gray-400 text-sm">Low carb friendly. Cocok buat yang lagi diet ketat atau cutting.</p>
+                </div>
+                <div class="card-hover bg-white/5 border border-white/10 rounded-2xl p-8 text-center animate-fade-up">
+                    <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">🔬</span>
+                    </div>
+                    <h3 class="font-oswald text-xl font-bold mb-2">Lab Tested</h3>
+                    <p class="text-gray-400 text-sm">Setiap batch di-tes di lab tersertifikasi. No banned substances, 100% safe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT SHOWCASE -->
+    <section id="product" class="py-24 bg-darker relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1610781999504-25d01a530e77?w=800&h=800&fit=crop" alt="PowerWhey Product" class="w-full rounded-3xl shadow-2xl">
+                    <div class="absolute -bottom-6 -right-6 bg-dark border border-white/10 rounded-2xl p-6 shadow-xl">
+                        <div class="text-xs text-gray-400 uppercase tracking-wider mb-1">Per Serving</div>
+                        <div class="text-3xl font-oswald font-bold text-accent">30g</div>
+                        <div class="text-sm text-gray-400">Protein</div>
+                    </div>
+                </div>
+                <div class="space-y-8">
+                    <div>
+                        <span class="text-accent text-sm font-semibold uppercase tracking-wider">Premium Whey Protein Isolate</span>
+                        <h2 class="font-oswald text-4xl md:text-5xl font-bold mt-2 mb-4">PowerWhey<span class="gradient-text"> Pro</span></h2>
+                        <p class="text-gray-400">Whey Protein Isolate berkualitas farmasi-grade. Diproses dengan teknologi ultra-filtration terbaru untuk menjaga kemurnian protein tertinggi.</p>
+                    </div>
+                    
+                    <!-- Flavor Selector -->
+                    <div>
+                        <h4 class="font-semibold mb-3">Pilih Flavor:</h4>
+                        <div class="flex flex-wrap gap-3">
+                            <button class="flavor-btn active bg-accent text-white px-5 py-2 rounded-full text-sm font-semibold transition" data-flavor="chocolate">🍫 Chocolate Cream</button>
+                            <button class="flavor-btn bg-white/10 text-white px-5 py-2 rounded-full text-sm font-semibold transition hover:bg-white/20" data-flavor="vanilla">🍦 Vanilla Bean</button>
+                            <button class="flavor-btn bg-white/10 text-white px-5 py-2 rounded-full text-sm font-semibold transition hover:bg-white/20" data-flavor="cookies">🍪 Cookies & Cream</button>
+                        </div>
+                    </div>
+
+                    <!-- Nutrition Facts -->
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+                        <h4 class="font-oswald text-lg font-bold mb-4">Nutritional Info <span class="text-gray-400 font-normal text-sm">(per 1 scoop / 33g)</span></h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                <span>Calories</span><span class="font-semibold text-accent">130 kcal</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                <span>Protein</span><span class="font-semibold text-accent">30g</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                <span>Carbohydrates</span><span class="font-semibold">2g</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                <span>Fat</span><span class="font-semibold">1g</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2">
+                                <span>Sodium</span><span class="font-semibold">50mg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <div class="text-gray-400 line-through text-sm">Rp 550.000</div>
+                            <div class="font-oswald text-3xl font-bold">Rp 450.000</div>
+                        </div>
+                        <div class="bg-accent/10 border border-accent/20 text-accent text-xs font-semibold px-3 py-1 rounded-full">SAVE 18%</div>
+                    </div>
+                    <a href="#order" class="inline-block bg-accent hover:bg-accentDark text-white font-bold px-10 py-4 rounded-full text-center transition shadow-lg shadow-accent/25">Add to Cart</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW TO USE -->
+    <section id="how-to" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-oswald text-4xl md:text-5xl font-bold mb-4">Gampang <span class="gradient-text">Banget</span></h2>
+                <p class="text-gray-400">Cukup 3 langkah simple, langsung siap minum.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white/5 border border-white/10 rounded-2xl p-8 text-center relative">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-accent rounded-full flex items-center justify-center font-bold text-sm">1</div>
+                    <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&h=300&fit=crop" alt="Scoop protein" class="w-full h-48 object-cover rounded-xl mb-6">
+                    <h3 class="font-oswald text-xl font-bold mb-2">1 Scoop + 300ml Air</h3>
+                    <p class="text-gray-400 text-sm">Gunakan shaker atau blender. Air dingin lebih enak!</p>
+                </div>
+                <div class="card-hover bg-white/5 border border-white/10 rounded-2xl p-8 text-center relative">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-accent rounded-full flex items-center justify-center font-bold text-sm">2</div>
+                    <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&h=300&fit=crop" alt="Shake" class="w-full h-48 object-cover rounded-xl mb-6">
+                    <h3 class="font-oswald text-xl font-bold mb-2">Shake 20 Detik</h3>
+                    <p class="text-gray-400 text-sm">Kocok sampai larut sempurna. Done!</p>
+                </div>
+                <div class="card-hover bg-white/5 border border-white/10 rounded-2xl p-8 text-center relative">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-accent rounded-full flex items-center justify-center font-bold text-sm">3</div>
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=300&fit=crop" alt="Enjoy" class="w-full h-48 object-cover rounded-xl mb-6">
+                    <h3 class="font-oswald text-xl font-bold mb-2">Sajikan & Nikmati</h3>
+                    <p class="text-gray-400 text-sm">Diminum pasca workout atau kapan aja butuh protein boost.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="py-24 bg-darker">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-oswald text-4xl md:text-5xl font-bold mb-4">Kata <span class="gradient-text">Mereka</span></h2>
+                <p class="text-gray-400">Real reviews dari pelanggan setia PowerWhey.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white/5 border border-white/10 rounded-2xl p-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=100&h=100&fit=crop&crop=face" alt="Andi Pratama" class="w-14 h-14 rounded-full object-cover">
+                        <div>
+                            <div class="font-semibold">Andi Pratama</div>
+                            <div class="text-gray-400 text-sm">Fitness Coach, Jakarta</div>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 mb-4">★★★★★</div>
+                    <p class="text-gray-300">"Udah coba banyak brand, PowerWhey emang beda. Rasanya enak banget, gak terlalu manis, dan recovery setelah minum ini cepat banget. Worth every penny!"</p>
+                </div>
+                <div class="card-hover bg-white/5 border border-white/10 rounded-2xl p-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=100&h=100&fit=crop&crop=face" alt="Rina Susanti" class="w-14 h-14 rounded-full object-cover">
+                        <div>
+                            <div class="font-semibold">Rina Susanti</div>
+                            <div class="text-gray-400 text-sm">Bodybuilder, Surabaya</div>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 mb-4">★★★★★</div>
+                    <p class="text-gray-300">"Low carb friendly! Hanya 2g karbo itu game changer buat saya yang lagi cutting. Protein quality-nya premium, gak bikin kembung kayak brand lain."</p>
+                </div>
+                <div class="card-hover bg-white/5 border border-white/10 rounded-2xl p-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=100&h=100&fit=crop&crop=face" alt="Budi Santoso" class="w-14 h-14 rounded-full object-cover">
+                        <div>
+                            <div class="font-semibold">Budi Santoso</div>
+                            <div class="text-gray-400 text-sm">Gym Enthusiast, Bandung</div>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 mb-4">★★★★★</div>
+                    <p class="text-gray-300">"First time trying dan langsung loyal. Cookies & Cream flavor nya GILA enak. Shaken with milk = like drinking dessert tapi high protein. Approved!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-oswald text-4xl md:text-5xl font-bold mb-4">FAQ</h2>
+                <p class="text-gray-400">Pertanyaan yang sering ditanyain.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="faq-item bg-white/5 border border-white/10 rounded-xl overflow-hidden">
+                    <button class="faq-trigger w-full text-left px-6 py-5 flex justify-between items-center">
+                        <span class="font-semibold">Berapa lama efek PowerWhey terasa?</span>
+                        <span class="faq-arrow text-accent">▼</span>
+                    </button>
+                    <div class="faq-answer px-6 text-gray-400 text-sm pb-5">Protein whey isolate menyerap sangat cepat — dalam 20-30 menit setelah diminum. Untuk efek recovery otot, biasanya terasa setelah 2-3 minggu penggunaan rutin dikombinasikan dengan training.</div>
+                </div>
+                <div class="faq-item bg-white/5 border border-white/10 rounded-xl overflow-hidden">
+                    <button class="faq-trigger w-full text-left px-6 py-5 flex justify-between items-center">
+                        <span class="font-semibold">Bisa diminum kapan aja atau harus pasca workout?</span>
+                        <span class="faq-arrow text-accent">▼</span>
+                    </button>
+                    <div class="faq-answer px-6 text-gray-400 text-sm pb-5">Bisa kapan aja! Tapi waktu paling optimal adalah 30-60 menit dopo workout untuk maximize muscle protein synthesis. Bisa juga sebagai snack tinggi protein替代 makanan berat.</div>
+                </div>
+                <div class="faq-item bg-white/5 border border-white/10 rounded-xl overflow-hidden">
+                    <button class="faq-trigger w-full text-left px-6 py-5 flex justify-between items-center">
+                        <span class="font-semibold">Apakah aman untuk yang punya masalah lambung?</span>
+                        <span class="faq-arrow text-accent">▼</span>
+                    </button>
+                    <div class="faq-answer px-6 text-gray-400 text-sm pb-5">Whey isolate punya laktosa sangat rendah (almost zero), jadi lebih tolerate untuk yang mildly lactose intolerant. Tapi kalau punya kondisi lambung sensitif, tetap disarankan konsultasi dokter dulu.</div>
+                </div>
+                <div class="faq-item bg-white/5 border border-white/10 rounded-xl overflow-hidden">
+                    <button class="faq-trigger w-full text-left px-6 py-5 flex justify-between items-center">
+                        <span class="font-semibold">Berapa lama shelf life-nya?</span>
+                        <span class="faq-arrow text-accent">▼</span>
+                    </button>
+                    <div class="faq-answer px-6 text-gray-400 text-sm pb-5">Shelf life 24 bulan dari tanggal produksi. Setelah dibuka, sebaiknya dikonsumsi dalam 3 bulan dan disimpan di tempat sejuk kering,远离 sinar matahari langsung.</div>
+                </div>
+                <div class="faq-item bg-white/5 border border-white/10 rounded-xl overflow-hidden">
+                    <button class="faq-trigger w-full text-left px-6 py-5 flex justify-between items-center">
+                        <span class="font-semibold">Ada guarantee/garansi uang kembali?</span>
+                        <span class="faq-arrow text-accent">▼</span>
+                    </button>
+                    <div class="faq-answer px-6 text-gray-400 text-sm pb-5">Ya! Kami berikan 30-day money back guarantee. Kalau tidak puas dengan rasa atau hasil, hubungi kami via WhatsApp dan kami refund penuh. No questions asked.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / ORDER -->
+    <section id="order" class="py-24 bg-darker relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-accent/10 via-transparent to-transparent"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="bg-white/5 border border-accent/20 rounded-3xl p-12 md:p-16">
+                <span class="inline-block bg-accent text-white text-xs font-bold px-4 py-1.5 rounded-full mb-6">🔥 PROMO TERBATAS</span>
+                <h2 class="font-oswald text-4xl md:text-6xl font-bold mb-4">Mulai Perjalanan<br><span class="gradient-text">Fitnessmu Hari Ini</span></h2>
+                <p class="text-gray-400 text-lg mb-8 max-w-xl mx-auto">Premium Whey Protein Isolate — 30 servings, 3 flavor options, free shaker bottle.</p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-8">
+                    <div class="text-center">
+                        <div class="text-gray-400 line-through text-sm">Rp 550.000</div>
+                        <div class="font-oswald text-5xl font-bold text-accent">Rp 450.000</div>
+                        <div class="text-gray-400 text-sm">Free Shaker + Ongkos Kirim</div>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#" class="bg-accent hover:bg-accentDark text-white font-bold px-12 py-5 rounded-full text-lg transition shadow-lg shadow-accent/25">Pesan via WhatsApp</a>
+                    <a href="#" class="border border-white/20 hover:border-white/40 text-white font-semibold px-12 py-5 rounded-full text-lg transition">Chat Admin</a>
+                </div>
+                <p class="text-gray-500 text-sm mt-6">📦 COD available • 🚚 Free shipping se-Jawa • 💳 Transfer & e-Wallet OK</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-2xl">💪</span>
+                        <span class="font-oswald text-xl font-bold tracking-wide">POWERWHEY</span>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-sm mb-6">Premium whey protein untuk athletes dan fitness enthusiast Indonesia. Quality terbaik, harga terjangkau.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-gray-400 hover:text-accent hover:bg-accent/10 transition">IG</a>
+                        <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-gray-400 hover:text-accent hover:bg-accent/10 transition">TT</a>
+                        <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-gray-400 hover:text-accent hover:bg-accent/10 transition">YT</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#benefits" class="hover:text-accent transition">Benefits</a></li>
+                        <li><a href="#product" class="hover:text-accent transition">Product</a></li>
+                        <li><a href="#how-to" class="hover:text-accent transition">How to Use</a></li>
+                        <li><a href="#testimonials" class="hover:text-accent transition">Reviews</a></li>
+                        <li><a href="#faq" class="hover:text-accent transition">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li>📱 WhatsApp: +62 812-xxxx-xxxx</li>
+                        <li>📧 hello@powerwhey.id</li>
+                        <li>📍 Jakarta, Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 text-center text-gray-500 text-sm">
+                © 2024 PowerWhey. All rights reserved. | Produk ini adalah makanan suplementer, bukan pengganti makanan pokok.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Flavor selector
+        document.querySelectorAll('.flavor-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.flavor-btn').forEach(b => {
+                    b.classList.remove('bg-accent', 'text-white');
+                    b.classList.add('bg-white/10');
+                });
+                btn.classList.add('bg-accent', 'text-white');
+                btn.classList.remove('bg-white/10');
+            });
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeUp 0.8s ease-out forwards';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card-hover').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
